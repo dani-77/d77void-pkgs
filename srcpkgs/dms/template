@@ -1,57 +1,48 @@
 # Template file for 'dms'
 pkgname=dms
-version=2.1.2
+version=2.2.1
 revision=1
 archs="x86_64 x86_64-musl"
-build_style=gnu-makefile
+build_style=go
 build_helper="qemu"
-make_build_args="VERSION=${version}"
-#make_dirs="/var/log/dir 0755 root root"
-hostmakedepends="go pkg-config automake tar"
-makedepends="accountsservice-devel"
-depends="cava i2c-tools matugen qt6-multimedia power-profiles-daemon qt6ct wtype cups-pk-helper"
-short_desc="Desktop shell for wayland compositors built with Quickshell & GO"
+build_wrksrc="core"
+go_import_path="github.com/duxlabs-dev/dux-shell/core"
+go_package="${go_import_path}/cmd/dms"
+# withshell embeds the QML UI: since 2.2 dms no longer looks for an installed
+# tree. distro_binary drops the self-update command.
+go_build_tags="distro_binary withshell"
+go_ldflags="-X main.Version=${version}"
+hostmakedepends="make tar"
+# The binary loads libdux-qt-runtime.so.0 at runtime, so it is not picked up
+# as a shlib dependency: keep it listed here.
+depends="dux-qt-runtime qt6-declarative accountsservice cava i2c-tools matugen
+ qt6-multimedia power-profiles-daemon qt6ct wtype cups-pk-helper"
+short_desc="Desktop shell for wayland compositors built with QML & Go"
 maintainer="Daniel Azevedo <daniazevedo77@posteo.net>"
 license="MIT"
 homepage="https://duxlabs.dev"
 changelog="https://github.com/duxlabs-dev/dux-shell/releases/tag/v${version}"
-# dux-qml-common is a git submodule (quickshell/DCommon is a symlink to
-# ../dux-qml-common/DCommon); GitHub tarballs don't include submodule
-# content, so fetch it separately at the commit pinned by the v${version}
-# tag (see: git ls-tree v${version} dux-qml-common) and unpack it into
-# place. Same submodule/approach as srcpkgs/dux-calendar.
-_duxcommon_commit=0877466a25b8e191a865bf75d0e500de6351ae04
-distfiles="https://github.com/duxlabs-dev/dux-shell/archive/refs/tags/v${version}.tar.gz
- https://github.com/duxlabs-dev/dux-qml-common/archive/${_duxcommon_commit}.tar.gz>dux-qml-common-${_duxcommon_commit}.tar.gz"
-checksum="4990fcd6c359b63b8ce32d97c8b09e3dddb0f71096abec6f1a535445b0039a7f
- fb33a74d647978e40846475205e5b1fec89ab4cdfa6a4c6da662f98e5c5c9f7b"
-skip_extraction="dux-qml-common-${_duxcommon_commit}.tar.gz"
+# The release tarball (unlike the GitHub archive) ships the dux-qml-common
+# submodule.
+distfiles="https://github.com/duxlabs-dev/dux-shell/releases/download/v${version}/dms-source.tar.gz>dms-${version}.tar.gz"
+checksum=fc98b50abea671dac5e345b076381b76fa16e86c12885d4a5932161a31909284
 repository=d77
 
-post_extract() {
-	vsrcextract -C dux-qml-common "dux-qml-common-${_duxcommon_commit}.tar.gz"
-}
-
-do_install() {
-	vbin core/bin/dms
-
-	vmkdir usr/share/quickshell/dms
-	vcopy "quickshell/*" usr/share/quickshell/dms
-	# quickshell/DCommon is a symlink into the dux-qml-common submodule,
-	# which would dangle once installed; ship the real directory instead
-	rm "${DESTDIR}/usr/share/quickshell/dms/DCommon"
-	vcopy dux-qml-common/DCommon usr/share/quickshell/dms
-
-	vdoc README.md
-
-	vinstall assets/dms-open.desktop 644 usr/share/applications
-	vinstall assets/danklogo.svg 644 usr/share/icons/hicolor/scalable/apps
-	vlicense LICENSE
+pre_build() {
+	make sync-shell
 }
 
 post_install() {
+	vinstall "${wrksrc}/assets/dms-open.desktop" 644 usr/share/applications
+	vinstall "${wrksrc}/assets/dev.duxlabs.shell.desktop" 644 usr/share/applications
+	vinstall "${wrksrc}/assets/dev.duxlabs.shell.notepad.desktop" 644 usr/share/applications
+	vinstall "${wrksrc}/assets/dev.duxlabs.shell.svg" 644 usr/share/icons/hicolor/scalable/apps
+
 	for sh in bash fish zsh; do
-	vtargetrun core/bin/dms completion "$sh" > "dms.$sh"
-	vcompletion "dms.$sh" "$sh"
+		vtargetrun "${DESTDIR}/usr/bin/dms" completion "$sh" > "dms.$sh"
+		vcompletion "dms.$sh" "$sh" dms
 	done
+
+	vdoc "${wrksrc}/README.md"
+	vlicense "${wrksrc}/LICENSE"
 }
