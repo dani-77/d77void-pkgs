@@ -824,6 +824,7 @@ liblua5.3.so.5.3 lua53-5.3.5_4
 liblua5.4.so.5.4 lua54-5.4.0_1
 liblua5.5.so.5.5 lua55-5.5.0_1
 libsurgescript.so.0.6.1 surgescript-0.6.1_1
+libsubid.so.6 libsubid-4.20.5_1
 libburn.so.4 libburn-0.7.2_1
 libKF5Auth.so.5 kauth-5.26.0_1
 libKF5AuthCore.so.5 kauth-5.56.0_1
@@ -987,7 +988,7 @@ libGeoIP.so.1 libgeoip-1.4.8_1
 libnilfs.so.3 libnilfs-2.3.1_1
 libnilfsgc.so.3 libnilfs-2.3.1_1
 libnilfscleaner.so.0 libnilfs-2.1.0_1
-libchicken.so.11 libchicken-5.1.0_1
+libchicken.so.12 libchicken-6.1.0_1
 libzix-0.so.0 zix-0.4.2_1
 libmdb.so.3 libmdb-1.0.1_1
 libmdbsql.so.3 libmdb-1.0.1_1
@@ -1698,7 +1699,7 @@ libssl.so.3 libssl3-3.5.4_1
 libvamp-hostsdk.so.3 libvamp-plugin-sdk-2.2_6
 libportmidi.so.2 portmidi-2.0.6_1
 libWildMidi.so.2 libwildmidi-0.4.3_1
-libsox.so.3 sox-14.4.2_1
+libsox_ng.so.5 sox-14.9.0.1_1
 libsoxr.so.0 libsoxr-0.1.2_1
 libsoxr-lsr.so.0 libsoxr-0.1.2_1
 libdumb.so.2 dumb-2.0.3_1
@@ -2822,7 +2823,7 @@ libdcadec.so.0 dcadec-0.2.0_1
 libcmark.so.0 cmark-0.24.1_1
 libvidstab.so.1.1 libvidstab-1.1.0_1
 libxdo.so.4 xdotool-4.20251130.1_1
-libabigail.so.10 libabigail-3.0_1
+libabigail.so.11 libabigail-3.1_1
 libgnome-games-support-1.so.3 libgnome-games-support-1.4.0_1
 libgnome-games-support-2.so.4 libgnome-games-support2-2.0.0_1
 libts.so.0 tslib-1.6_1
