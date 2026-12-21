@@ -1,7 +1,8 @@
 # Template file for 'python3-pydantic'
 pkgname=python3-pydantic
+reverts="2.14.3_1"
 version=2.12.4
-revision=1
+revision=2
 build_style=python3-pep517
 hostmakedepends="hatchling hatch-fancy-pypi-readme"
 depends="python3-typing_extensions python3-typing-inspection

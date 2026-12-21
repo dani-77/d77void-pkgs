@@ -1,0 +1,14 @@
+--- a/upgrade.py
++++ b/upgrade.py
+@@ -208,6 +208,11 @@ if os.geteuid() == 0:
+ if os.getenv("HPLIP_DEBUG"):
+     log.set_level('debug')
+ 
++
++log.error("HPLIP upgrade is disabled for security reasons, see https://bugs.archlinux.org/task/38083 - if you like to upgrade HPLIP, use xbps.")
++clean_exit(1)
++
++
+ for o, a in opts:
+     if o in ('-h', '--help'):
+         usage()
