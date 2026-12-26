@@ -1,0 +1,12 @@
+--- a/methods/aptmethod.h
++++ b/methods/aptmethod.h
+@@ -31,6 +31,9 @@
+ #include <seccomp.h>
+ #endif
+ 
++#undef prlimit64
++#undef fstatat64
++
+ enum class ResultState
+ {
+    TRANSIENT_ERROR,
